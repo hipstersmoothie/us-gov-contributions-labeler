@@ -9,7 +9,7 @@ import { generatedAt, cycleRange } from "../lib/data";
 import { latestYear } from "../lib/races";
 import { navGroups, NAV_LINKS, MORE_LINKS, isCurrent } from "../lib/nav";
 import { ogImage, type OgType } from "../lib/og";
-import { breadcrumbs, SITE_NAME } from "../lib/seo";
+import { AUTHOR, breadcrumbs, SITE_NAME } from "../lib/seo";
 
 interface Props {
   title: string;
@@ -61,6 +61,7 @@ const updated = generatedAt.toLocaleDateString("en-US", { dateStyle: "long" });
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
+    <meta name="author" content={AUTHOR.name} />
     {canonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:site_name" content={SITE_NAME} />
@@ -120,6 +121,7 @@ const updated = generatedAt.toLocaleDateString("en-US", { dateStyle: "long" });
         <div class="footer-brand">
           <a href="/" aria-label={`${SITE_NAME}, home`}><Logo reuse /></a>
           <p class="footer-tagline">Who funds <em>your</em> member of Congress?</p>
+          <p>Made by <a href="/about/#author">{AUTHOR.name}</a></p>
         </div>
         <nav class="footer-map" aria-label="Site map">
           {

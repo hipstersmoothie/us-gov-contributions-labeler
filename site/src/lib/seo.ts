@@ -5,6 +5,14 @@ import { STATES } from "../../../src/lib/list-specs.ts";
 import { fecCandidateUrl, generatedAt, partyLetter, photoUrl, type Member } from "./data";
 
 export const SITE_NAME = "contributions.fyi";
+/** Who makes the site: credited in the footer, on /about/ and in structured data. */
+export const AUTHOR = {
+  name: "Andrew Lisowski",
+  bluesky: "https://bsky.app/profile/hipstersmoothie.com",
+  handle: "@hipstersmoothie.com",
+  github: "https://github.com/hipstersmoothie",
+};
+export const REPO_URL = "https://github.com/hipstersmoothie/us-gov-contributions-labeler";
 const SITE = new URL(import.meta.env.SITE ?? "https://contributions.fyi");
 
 /** An absolute URL on this site. */
@@ -38,6 +46,7 @@ export function website(): Thing[] {
       url: abs("/"),
       logo: abs("/apple-touch-icon.png"),
       sameAs: ["https://bsky.app/profile/contributions.fyi"],
+      founder: { "@type": "Person", "@id": abs("/about/#author"), name: AUTHOR.name, url: AUTHOR.bluesky, sameAs: [AUTHOR.bluesky, AUTHOR.github] },
     },
   ];
 }
